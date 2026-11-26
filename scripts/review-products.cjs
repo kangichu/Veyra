@@ -74,7 +74,7 @@ async function structure(page) {
   check('Company and product structured data retained',result.schemas.some(s=>s['@type']==='Organization')&&result.schemas.some(s=>s['@type']==='WebSite')&&result.schemas.some(s=>s['@id']==='https://tandish.com/#veyra')&&JSON.stringify(result.schemas).includes('https://tandish.com/#saelis'));
   check('Expanded product chapters removed',await page.locator('.product-chapter,.hero-product-grid').count()===0);
   check('Only real products shipped',await page.locator('[data-product]').count()===3);
-  check('Erty status is open source, coming soon',await page.locator('#product-erty .status').textContent()==='Open source · Coming soon');
+  check('Erty status is open source, on GitHub',await page.locator('#product-erty .status').textContent()==='Open source · On GitHub');
   check('Veyra status is active development',await page.locator('#product-veyra .status').textContent()==='Active development');
   check('Approach has three explorable stages',await page.locator('.approach-stage').count()===3);
   check('First approach stage readable on arrival',await page.locator('.approach-stage').first().getAttribute('open')!==null);
