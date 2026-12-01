@@ -6,15 +6,42 @@
 .erty-story .story-hero.type-hero h1 .type-emphasis>span{white-space:nowrap}
 .erty-story .development-status{border-color:color-mix(in srgb,var(--ember) 45%,transparent)}
 
-/* Chapter 01: six capabilities. */
+/* Chapter 01: how a unit moves through Erty, then nine areas. */
+.erty-flow{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:none}
+.erty-flow li{position:relative;padding:18px 18px 20px;border:1px solid var(--line);border-radius:12px;min-width:0}
+.erty-flow li:not(:last-child)::after{content:'→';position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--ember);font-size:13px;background:var(--ink,transparent);line-height:1}
+.erty-flow span{display:block;font:500 11px/1 'Inter',sans-serif;letter-spacing:.08em;color:var(--ember);margin-bottom:12px}
+.erty-flow strong{display:block;font-size:17px;font-weight:600;margin-bottom:6px}
+.erty-flow small{display:block;font-size:12px;line-height:1.5;color:var(--fog)}
 .erty-grid{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .erty-card{padding:30px 28px 34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0;transition:background .3s}
 .erty-card:hover{background:color-mix(in srgb,var(--ember) 5%,transparent)}
 .erty-num{display:block;font:500 11px/1 'Inter',sans-serif;letter-spacing:.08em;color:var(--ember);margin-bottom:26px}
 .erty-card h3{font-size:22px;margin:0 0 12px}
 .erty-card p{font-size:13px;line-height:1.75;margin:0}
+.erty-card ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:7px}
+.erty-card li{position:relative;padding-left:16px;font-size:12.5px;line-height:1.55;color:var(--fog)}
+.erty-card li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:1px;background:var(--ember)}
 
-/* Chapter 02: optional modules. */
+/* Chapter 02: who uses it, and bringing existing records in. */
+.erty-people-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.erty-person{border:1px solid var(--line);border-radius:14px;padding:26px 24px 28px;min-width:0}
+.erty-person .eyebrow{margin-bottom:14px}
+.erty-person h3{font-size:20px;margin:0 0 12px}
+.erty-person p:not(.eyebrow){font-size:13px;line-height:1.75;margin:0}
+.erty-import-band{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center;margin-top:18px;padding:30px 32px;border:1px solid color-mix(in srgb,var(--ember) 35%,var(--line));border-radius:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--ember) 9%,transparent),transparent 75%)}
+.erty-import-band h3{font-size:24px;margin:0}
+.erty-import-band .eyebrow{margin-bottom:10px}
+.erty-import-band>p{font-size:13.5px;line-height:1.8;margin:0}
+
+/* A base to build on: three steps from the shared base to a business's own system. */
+.erty-base-grid{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.erty-base-step{position:relative;padding:28px 26px 30px;border:1px solid var(--line);border-radius:14px;min-width:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ember) 7%,transparent),transparent 75%)}
+.erty-base-step h3{font-size:21px;margin:0 0 12px}
+.erty-base-step p{font-size:13px;line-height:1.75;margin:0}
+.erty-base-note{margin:22px 0 0;max-width:720px;font-size:14px;line-height:1.75;color:var(--fog)}
+
+/* Optional modules. */
 .erty-module-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
 .erty-module{border:1px solid var(--line);border-radius:14px;padding:28px;background:linear-gradient(180deg,color-mix(in srgb,var(--ember) 6%,transparent),transparent 70%)}
 .erty-module .eyebrow{margin-bottom:14px}
@@ -41,12 +68,20 @@
 
 @media(max-width:1100px){
  .erty-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .erty-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .erty-flow li::after{display:none}
+ .erty-people-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .erty-base-grid{grid-template-columns:1fr}
+ .erty-import-band{grid-template-columns:1fr;gap:14px}
  .erty-module-list{grid-template-columns:1fr}
  .erty-open-band{grid-template-columns:1fr;gap:28px;padding:32px}
 }
 @media(max-width:760px){
  .erty-story .story-hero.type-hero h1 .type-emphasis>span{white-space:normal}
  .erty-grid{grid-template-columns:1fr}
+ .erty-flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .erty-people-grid{grid-template-columns:1fr}
+ .erty-import-band{padding:24px 20px}
  .erty-card{padding:24px 20px 26px}
  .erty-open-band{padding:24px 20px}
  .erty-facts div{flex-direction:column;gap:2px}
